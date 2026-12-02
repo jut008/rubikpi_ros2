@@ -4,8 +4,7 @@
 # area, +x east along the bottom edge, +y north along the left edge. Meters, radians,
 # CCW from +x. tag_yaw = direction the PRINTED FACE points.
 #
-# !! tag_x / tag_y below are the NOMINAL layout from the assignment figure (1, 5 and 9 ft
-# !! along each side). Replace them with your tape measurements before a real run.
+# Tags: measured layout, 2, 5 and 8 ft along each side.
 hw5_navigator:
   ros__parameters:
     # ---------------- world ----------------
@@ -14,10 +13,10 @@ hw5_navigator:
     robot_radius: 0.15                  # circle that encloses the robot
 
     # ---------------- landmarks: 12 unique IDs, three per side ----------------
-    #        north W/mid/E             east N/mid/S              south E/mid/W             west S/mid/N
-    tag_ids: [6, 2, 0,                  4, 3, 9,                  8, 5, 10,                 11, 1, 7]
-    tag_x:   [0.3048, 1.5240, 2.7432,   3.0480, 3.0480, 3.0480,   2.7432, 1.5240, 0.3048,   0.0000, 0.0000, 0.0000]
-    tag_y:   [3.0480, 3.0480, 3.0480,   2.7432, 1.5240, 0.3048,   0.0000, 0.0000, 0.0000,   0.3048, 1.5240, 2.7432]
+    #        north W/mid/E             east N/mid/S              south W/mid/E             west S/mid/N
+    tag_ids: [13, 7, 10,                1, 8, 9,                  4, 0, 3,                  11, 5, 6]
+    tag_x:   [0.6096, 1.5240, 2.4384,   3.0480, 3.0480, 3.0480,   0.6096, 1.5240, 2.4384,   0.0000, 0.0000, 0.0000]
+    tag_y:   [3.0480, 3.0480, 3.0480,   2.4384, 1.5240, 0.6096,   0.0000, 0.0000, 0.0000,   0.6096, 1.5240, 2.4384]
     tag_yaw: [-1.5708, -1.5708, -1.5708, 3.1416, 3.1416, 3.1416,  1.5708, 1.5708, 1.5708,   0.0000, 0.0000, 0.0000]
     tag_size: 0.127
     tag_family: "36h11"

@@ -11,14 +11,11 @@
 
 ## 1. Environment
 10 ft x 10 ft (3.048 m), origin at the SW corner. Three tags per side, as in the
-figure, at 1, 5 and 9 ft. The figure repeats two landmark types (LM1/LM2); we use
-12 different AprilTag IDs, so each sighting says exactly which landmark it is.
+figure, measured at 2, 5 and 8 ft. The figure repeats two landmark types (LM1/LM2); we
+use 12 different AprilTag IDs, so each sighting says exactly which landmark it is.
 
-    north (W to E): 6, 2, 0      east (N to S): 4, 3, 9
-    south (E to W): 8, 5, 10     west (S to N): 11, 1, 7
-
-**These positions are nominal. Tape-measure the real ones and put them in
-`tag_x` / `tag_y` before a run.**
+    north (W to E): 13, 7, 10    east (N to S): 1, 8, 9
+    south (W to E): 4, 0, 3      west (S to N): 11, 5, 6
 
 ## 2. Localization and virtual boundary
 HW3 EKF with the tag map known in advance (as in HW4). It predicts from the motion
@@ -76,11 +73,11 @@ python3 -m robot_control.plot_hw5 ../hw5_runs/sim_sweep ../hw5_runs/sim_random \
 
 | | sweep | random bounce, same time |
 |---|---|---|
-| reachable area covered (mean / worst) | 95.9% / 91.3% | 69.0% / 56.1% |
-| whole 10 x 10 ft covered (mean) | 83.5% | 59.9% |
-| time | 433 s | 431 s |
-| pose error (mean / worst moment) | 2.3 / 15.2 cm | 2.6 / 16.8 cm |
-| smallest gap, robot edge to arena edge | 1.4 cm | 4.1 cm |
+| reachable area covered (mean / worst) | 96.1% / 91.7% | 69.5% / 59.1% |
+| whole 10 x 10 ft covered (mean) | 83.6% | 60.3% |
+| time | 427 s | 431 s |
+| pose error (mean / worst moment) | 2.2 / 11.3 cm | 2.4 / 12.4 cm |
+| smallest gap, robot edge to arena edge | 3.1 cm | 5.0 cm |
 
 These are simulation results; the noise sizes are assumptions, not fits to our logs.
 
@@ -90,5 +87,5 @@ These are simulation results; the noise sizes are assumptions, not fits to our l
 - "Covered" means under a 0.15 m radius circle around the robot center. If the robot's
   real cleaning width is smaller, lower `cover_radius` and `lane_spacing`.
 - On the real robot, coverage is computed from the ESTIMATED path.
-- The worst simulated run came within 1.4 cm of the edge. For real walls, raise `safety_margin`
+- The worst simulated run came within 3.1 cm of the edge. For real walls, raise `safety_margin`
   and `hard_margin`.
