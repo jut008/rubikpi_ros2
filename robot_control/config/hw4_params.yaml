@@ -14,12 +14,12 @@ hw4_navigator:
     # ---------------- world ----------------
     arena_size: [3.048, 3.048]          # 10 ft x 10 ft
     # Obstacles as flat list of axis-aligned boxes: xmin, ymin, xmax, ymax.
-    # Measured: 1 ft 9 in x 1 ft 4 in, x 3'10"-5'7", y 4'-5'4" from the SW corner.
-    obstacles: [1.1684, 1.2192, 1.7018, 1.6256]
-    # Start pose (x, y, theta) and goal (x, y) on the diagonal.
-    # Start faces north (tag 0), 90 deg.
-    start: [2.7432, 0.3175, 1.5708]     # 12 in W of tag 9 (12 in from the E wall), 12.5 in N of the S wall
-    goal:  [0.3048, 2.8067]             # 12 in E of tag 7 (12 in from the W wall), 9.5 in S of the N wall
+    # Measured Nov 23: 1'7" x 1'8", x 4'-5'7" from the W wall, y 5'-6'8" from the S wall.
+    obstacles: [1.2192, 1.5240, 1.7018, 2.0320]
+    # Start (x, y, theta): 2 ft W of the SE corner, 1 ft N of the S wall, facing north.
+    # Goal (x, y): 2 ft from the W wall, 2 ft from the N wall.
+    start: [2.4384, 0.3048, 1.5708]
+    goal:  [0.6096, 2.4384]
 
     # Robot footprint: radius of the circle that encloses the robot, measured
     # from the center of rotation. safety_margin is extra room on top of it.
@@ -27,24 +27,22 @@ hw4_navigator:
     safety_margin: 0.12
 
     # ---------------- landmarks ----------------
-    # Measured (inches from the nearest walls, converted to m):
-    #   6  north wall, 12.5 in from the W wall (faces -y)
-    #   7  west wall, 11.5 in from the N wall (faces +x)
-    #   0  10 in from the E wall, 5 in BEHIND the north wall line (faces -y)
-    #   4  east wall, 10 in from the N wall (faces -x)
-    #   9  east wall, 7.5 in from the S wall (faces -x)
-    #   8  south wall, 13 in from the E wall (faces +y)
-    #  10  south wall, 13 in from the W wall (faces +y)
-    #  11  west wall, 7.5 in from the S wall (faces +x)
-    #   1  obstacle west face, 3'10" from the W wall (faces -x)
-    #   3  obstacle east face, 4'5" from the E wall (faces +x)
-    #   2  obstacle north face, 4'8" from the N wall (faces +y)
-    #   5  obstacle south face, 4' from the S wall (faces -y)
-    # (obstacle tags assumed centered on their faces)
-    tag_ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-    tag_x:   [2.7940, 1.1684, 1.4351, 1.7018, 3.0480, 1.4351, 0.3175, 0.0000, 2.7178, 3.0480, 0.3302, 0.0000]
-    tag_y:   [3.1750, 1.4224, 1.6256, 1.4224, 2.7940, 1.2192, 3.0480, 2.7559, 0.0000, 0.1905, 0.0000, 0.1905]
-    tag_yaw: [-1.5708, 3.1416, 1.5708, 0.0000, 3.1416, -1.5708, -1.5708, 0.0000, 1.5708, 3.1416, 1.5708, 0.0000]
+    # Measured Nov 23. Wall tags are 1 ft from their corners.
+    #   1  N wall, 1 ft from the W wall (faces -y)
+    #   ?  N wall, 1 ft from the E wall: listed as #3, but #3 is also on the
+    #      obstacle. Left OUT until its real ID is confirmed.
+    #   4  E wall, 1 ft from the N wall (faces -x)
+    #  10  E wall, 1 ft from the S wall (faces -x)
+    #   6  S wall, 1 ft from the E wall (faces +y)
+    #   5  S wall, 1 ft from the W wall (faces +y)
+    #  11  W wall, 1 ft from the S wall (faces +x)
+    #   8  W wall, 1 ft from the N wall (faces +x)
+    #   3  obstacle N face (faces +y)    0  obstacle E face (faces +x)
+    #   9  obstacle S face (faces -y)    7  obstacle W face (faces -x)
+    tag_ids: [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    tag_x:   [1.7018, 0.3048, 1.4478, 3.0480, 0.3048, 2.7432, 1.2192, 0.0000, 1.4732, 3.0480, 0.0000]
+    tag_y:   [1.8034, 3.0480, 2.0320, 2.7432, 0.0000, 0.0000, 1.7780, 2.7432, 1.5240, 0.3048, 0.3048]
+    tag_yaw: [0.0000, -1.5708, 1.5708, 3.1416, 1.5708, 1.5708, 3.1416, 0.0000, -1.5708, 3.1416, 0.0000]
     tag_size: 0.127
     tag_family: "36h11"
 
