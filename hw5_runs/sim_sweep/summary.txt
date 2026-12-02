@@ -1,0 +1,9 @@
+HW5 run sim_sweep  strategy: sweep
+ended: target coverage reached
+estimated coverage: 97.2% of the reachable area, 84.4% of the whole area
+434 s, 32.1 m driven, 2893 deg turned
+steps per behavior: SWEEP 429, RELOCALIZE 6
+SIMULATED run; compared with the true simulated pose:
+true coverage: 97.2% of the reachable area, 84.4% of the whole area
+pose error: mean 1.6 cm, max 5.0 cm
+closest the robot edge came to the arena edge: 7.8 cm

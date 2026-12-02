@@ -1,0 +1,9 @@
+HW5 run sim_random  strategy: random
+ended: time or step limit
+estimated coverage: 79.4% of the reachable area, 68.9% of the whole area
+431 s, 38.7 m driven, 1650 deg turned
+steps per behavior: WANDER 424
+SIMULATED run; compared with the true simulated pose:
+true coverage: 79.5% of the reachable area, 69.0% of the whole area
+pose error: mean 1.5 cm, max 4.3 cm
+closest the robot edge came to the arena edge: 9.8 cm

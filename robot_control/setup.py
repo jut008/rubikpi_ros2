@@ -14,7 +14,8 @@ setup(
                                                'launch/hw2_launch.py']),
         ('share/' + package_name + '/config', ['config/hw2_params.yaml',
                                                'config/hw3_params.yaml',
-                                               'config/hw4_params.yaml']),
+                                               'config/hw4_params.yaml',
+                                               'config/hw5_params.yaml']),
     ],
     install_requires=[
         'setuptools',
@@ -36,6 +37,7 @@ setup(
             'hw2_navigator = robot_control.hw2_navigator:main',
             'hw3_slam = robot_control.hw3_slam:main',
             'hw4_navigator = robot_control.hw4_navigator:main',
+            'hw5_navigator = robot_control.hw5_navigator:main',
         ],
     },
 )

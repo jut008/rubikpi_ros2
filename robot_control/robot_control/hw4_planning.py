@@ -221,6 +221,11 @@ def path_metrics(world, pts):
     n_turns = sum(t > 0.05 for t in turns)
 
     clear = min(world.segment_clearance(a, b) for a, b in zip(pts[:-1], pts[1:]))
+    # Clearance from the boxes only. Overall clearance is often set by the wall
+    # next to the start or goal, which every path shares.
+    dense = sample_path(pts, step=0.01)
+    obst_clear = min((float(min(rect_distance(x, y, r) for r in world.obstacles))
+                      for x, y, _ in dense), default=math.inf)
     samples = sample_path(pts)
     sample_clear = world.clearance([s[0] for s in samples], [s[1] for s in samples])
     seen = [len(world.visible_tags(*s)) for s in samples]
@@ -237,6 +242,7 @@ def path_metrics(world, pts):
         'n_waypoints': len(pts),
         'min_clearance_m': clear,                         # robot center to obstacle
         'min_body_clearance_m': clear - world.robot_radius,  # robot edge to obstacle
+        'min_obstacle_body_clearance_m': obst_clear - world.robot_radius,  # robot edge to the boxes
         'mean_clearance_m': float(sample_clear.mean()),
         'total_turn_deg': math.degrees(sum(turns)),
         'n_turns': n_turns,

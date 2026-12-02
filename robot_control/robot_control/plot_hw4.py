@@ -54,8 +54,13 @@ def base_map(ax, world, title):
     gx, gy = world.goal
     ax.plot(sx, sy, 'o', ms=9, mfc=SURFACE, mec=INK, mew=2, zorder=7)
     ax.plot(gx, gy, '*', ms=14, mfc=INK, mec=SURFACE, mew=1, zorder=7)
-    ax.annotate('Start', (sx, sy), xytext=(8, -12), textcoords='offset points', color=INK, zorder=8)
-    ax.annotate('Goal', (gx, gy), xytext=(8, 6), textcoords='offset points', color=INK, zorder=8)
+    # put each label on the side facing the arena center, away from wall tags
+    for name, (x, y) in (('Start', (sx, sy)), ('Goal', (gx, gy))):
+        right = x < world.W / 2
+        above = y < world.H / 2
+        ax.annotate(name, (x, y), xytext=(10 if right else -10, 10 if above else -14),
+                    textcoords='offset points', ha='left' if right else 'right',
+                    color=INK, weight='bold', zorder=8)
     pad = 0.12
     ax.set_xlim(-pad, world.W + pad)
     ax.set_ylim(-pad, world.H + pad)
@@ -134,7 +139,8 @@ def fig_fast(world, pl, out):
 
 ROWS = [('Length (m)', 'length_m', '{:.2f}'),
         ('Waypoints', 'n_waypoints', '{:d}'),
-        ('Min clearance, robot edge (m)', 'min_body_clearance_m', '{:.2f}'),
+        ('Closest to obstacle, robot edge (m)', 'min_obstacle_body_clearance_m', '{:.2f}'),
+        ('Closest to anything, robot edge (m)', 'min_body_clearance_m', '{:.2f}'),
         ('Mean clearance, center (m)', 'mean_clearance_m', '{:.2f}'),
         ('Total turning (deg)', 'total_turn_deg', '{:.0f}'),
         ('Tags visible (mean)', 'mean_tags_visible', '{:.1f}'),
