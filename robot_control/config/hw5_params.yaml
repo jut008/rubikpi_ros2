@@ -1,0 +1,85 @@
+# Parameters for HW5 coverage ("roomba"): hw5_navigator.py (robot) and hw5_sim.py (laptop).
+#
+# World frame (same as HW4): origin at the BOTTOM-LEFT (SW) corner of the 10 ft x 10 ft
+# area, +x east along the bottom edge, +y north along the left edge. Meters, radians,
+# CCW from +x. tag_yaw = direction the PRINTED FACE points.
+#
+# Tags: measured layout, 2, 5 and 8 ft along each side.
+hw5_navigator:
+  ros__parameters:
+    # ---------------- world ----------------
+    arena_size: [3.048, 3.048]
+    start: [0.3048, 0.3048, 1.5708]     # 1 ft from the W and S edges, facing north
+    robot_radius: 0.15                  # circle that encloses the robot
+
+    # ---------------- landmarks: 12 unique IDs, three per side ----------------
+    #        north W/mid/E             east N/mid/S              south W/mid/E             west S/mid/N
+    tag_ids: [6, 8, 3,                11, 0, 10,                  7, 4, 9,                  13, 1, 5]
+    tag_x:   [0.6096, 1.5240, 2.4384,   3.0480, 3.0480, 3.0480,   0.6096, 1.5240, 2.4384,   0.0000, 0.0000, 0.0000]
+    tag_y:   [3.0480, 3.0480, 3.0480,   2.4384, 1.5240, 0.6096,   0.0000, 0.0000, 0.0000,   0.6096, 1.5240, 2.4384]
+    tag_yaw: [-1.5708, -1.5708, -1.5708, 3.1416, 3.1416, 3.1416,  1.5708, 1.5708, 1.5708,   0.0000, 0.0000, 0.0000]
+    tag_size: 0.127
+    tag_family: "36h11"
+
+    # ---------------- virtual boundary (robot CENTER to the edge) ----------------
+    safety_margin: 0.12        # soft: lanes and targets stay robot_radius + safety_margin inside
+    hard_margin: 0.06          # hard: AVOID takes over closer than robot_radius + hard_margin
+
+    # ---------------- coverage ----------------
+    strategy: "sweep"          # "sweep" (lanes + spot fill) or "random" (bounce, for comparison)
+    cover_radius: 0.15         # m, the robot "cleans" a disc this big (its footprint circle)
+    lane_spacing: 0.23         # m, max distance between lanes (< 2 * cover_radius = overlap)
+    cover_res: 0.05            # m, coverage grid cell
+    target_coverage: 0.97      # stop at this fraction of the REACHABLE cells
+    max_time: 1200.0           # s
+    max_steps: 1500
+    lookahead: 0.50            # m, aim at a point this far ahead on the lane
+    min_spot_cells: 4          # ignore missed spots smaller than this many cells
+    max_spot_steps: 40         # give up on a spot after this many steps
+    seed: 0                    # for the random bounce
+
+    # ---------------- relocalize ----------------
+    max_sd_pos: 0.10           # m, position 1-sigma that counts as "unsure"
+    max_blind_steps: 8         # steps without an accepted tag that count as "unsure"
+    max_reloc_turns: 8         # looks, 45 deg apart (8 = one full circle)
+    max_reloc_moves: 3         # then drive this many steps inward, look around once more, or stop
+    reject_streak: 3           # looks in a row with only rejected tags = filter is wrong
+
+    # ---------------- camera model (pick where to look; also the simulator) ----------------
+    camera_hfov: 1.3
+    max_tag_dist: 2.5
+    max_tag_view_angle: 1.05
+    camera_offset_x: 0.11
+    camera_offset_y: 0.0
+    image_is_rectified: false
+    detect_max_dist: 4.0
+    max_reproj_err: 5.0
+
+    # ---------------- motion (HW3/HW4 calibration) ----------------
+    drive_left: 0.32
+    drive_right: 0.40
+    drive_speed: 0.40
+    drive_curve_deg_per_m: 15.0
+    turn_cmd: 0.3
+    turn_rate: 2.051
+    turn_rate_left: 1.81
+    turn_rate_right: 1.88
+    step_time: 0.25
+    min_step_time: 0.10
+    settle_time: 0.4
+    heading_tol: 0.15          # rad, turn when the heading is off by more than this
+    max_turn_step_deg: 45.0
+
+    # ---------------- EKF (HW4 values) ----------------
+    k_s: 0.05
+    k_theta: 0.25
+    k_s_theta: 0.2
+    min_sigma_s: 0.005
+    min_sigma_theta: 0.05
+    sigma_r0: 0.02
+    k_r: 0.03
+    sigma_b_deg: 2.0
+    gate: 9.21
+    tag_sigma: 0.02
+    start_sigma: [0.03, 0.03, 0.05]
+    log_dir: "/home/ubuntu/hw5_logs"
